@@ -13,6 +13,10 @@
     align-items: center;
     flex-direction: column;
     gap: 2rem;
+
+    @supports not (justify-content: center) {
+        background-color: red;
+    }
 }
 
 .title {

@@ -3,7 +3,6 @@
     padding: 0.625rem 0.75rem;
     background-color: var(--background);
     box-shadow: var(--shadow);
-    backdrop-filter: blur(var(--blur));
     width: 100%;
     align-items: center;
     justify-content: center;
@@ -11,6 +10,12 @@
     justify-content: space-between;
     overflow-x: scroll;
     gap: 0.5rem;
+
+    @supports (backdrop-filter: blur(1px)) {
+        & {
+            backdrop-filter: blur(var(--blur));
+        }
+    }
 }
 
 .link {
