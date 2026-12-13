@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/router";
 import styles from "./css/search-bar.module.css";
 import IconDuckDuckGo from "./icons/IconDuckDuckGo";
 import {
@@ -11,6 +11,7 @@ import {
 } from "@/lib/utils";
 
 export default function SearchBar() {
+  const router = useRouter();
   const containerRef = useRef(null);
   const inputRef = useRef(null);
   const [inputValue, setInputValue] = useState("");
@@ -34,9 +35,9 @@ export default function SearchBar() {
     e.preventDefault();
     const queryType = checkQueryType(inputValue);
     if (queryType == QueryType.URL) {
-      redirect(prepareURL(inputValue), "push");
+      router.push(prepareURL(inputValue));
     } else if (queryType == QueryType.Search) {
-      redirect(searchQueryURL(inputValue), "push");
+      router.push(searchQueryURL(inputValue));
     }
   };
 
