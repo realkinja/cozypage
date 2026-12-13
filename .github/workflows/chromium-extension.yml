@@ -62,11 +62,6 @@ jobs:
         uses: actions/download-artifact@v5
         with:
           name: static-export
-      - name: Test
-        shell: bash
-        run: |
-          python --version
-          python3 --version
       - name: Move and sanitize static export
         shell: bash
         run: |
@@ -74,6 +69,12 @@ jobs:
           rm -r out
           for f in _*; do [ -e "$f" ] && mv "$f" "static$f"; done
           find . -type f -exec sed -i 's#/_next/#/static_next/#g' {} +
+
+      - name: Satisfy CSP
+        shell: bash
+        run:
+          python3 scripts/satisfy-csp.py index.html
+          rm -r scripts
       - name: Setup Chromium
         run: |
           export REVISION=$(curl -s -S "https://www.googleapis.com/download/storage/v1/b/chromium-browser-snapshots/o/Linux_x64%2FLAST_CHANGE?alt=media")
