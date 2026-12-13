@@ -25,7 +25,7 @@ if len(argv) > 1:
         for i in range(len(src_scripts)):
             script = re.findall(r"src=\"([^\"]+)\"", src_scripts[i])[0]
             print("Working on script:", script)
-            with open(getcwd() + "/out" + script) as script_file:
+            with open(getcwd() + script) as script_file:
                 read = script_file.read()
                 digest = sha256(read.encode()).digest()
                 hash = base64.b64encode(digest).decode()

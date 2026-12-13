@@ -69,7 +69,6 @@ jobs:
           rm -r out
           for f in _*; do [ -e "$f" ] && mv "$f" "static$f"; done
           find . -type f -exec sed -i 's#/_next/#/static_next/#g' {} +
-
       - name: Satisfy CSP
         shell: bash
         run:
