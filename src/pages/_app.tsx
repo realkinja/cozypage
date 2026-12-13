@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import "./global.css";
-import localFont from "next/font/local";
+import { AppProps } from "next/app";
 import Punishment from "@/components/punishment";
+import localFont from "next/font/local";
 
 const author = localFont({
   variable: "--font-author",
@@ -34,24 +34,15 @@ const author = localFont({
   ],
 });
 
-export const metadata: Metadata = {
-  title: "Cozypage",
-  description: "The coziest startpage you'll ever use.",
-};
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function App({ Component, pageProps }: AppProps) {
   return (
-    <html lang="en" className={author.className}>
-      <body>
-        <noscript>
-          <Punishment />
-        </noscript>
-        {children}
-      </body>
-    </html>
+    <main className={author.className}>
+      <noscript>
+        <Punishment />
+      </noscript>
+
+      <Component {...pageProps} />
+    </main>
   );
 }

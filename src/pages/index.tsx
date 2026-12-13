@@ -1,5 +1,5 @@
 import Background from "@/components/background";
-import styles from "./page.module.css";
+import styles from "./index.module.css";
 import SearchBar from "@/components/search-bar";
 import Shortcuts from "@/components/shortcuts";
 
