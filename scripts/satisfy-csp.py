@@ -33,16 +33,17 @@ if len(argv) > 1:
                 index = index.replace(src_scripts[i], script_with_integrity)
                 print("Added integrity:", script_with_integrity)
 
-        print("Finished working on src scripts, moving on to inline scripts.")
-        inline_scripts = re.findall(r"<script>.*?</script>", index)
-        for i in range(len(inline_scripts)):
-            script = re.findall(r">(.*)<", inline_scripts[i])
-            digest = sha256(script[0].encode()).digest()
-            hash = base64.b64encode(digest).decode()
-            print("Working on inline script", i)
-            script_with_integrity = inline_scripts[i].replace("<script>", f'<script integrity="sha256-{hash}">')
-            index = index.replace(inline_scripts[i], script_with_integrity)
-            print("Added integrity to inline script", i)
+        # print("Finished working on src scripts, moving on to inline scripts.")
+        # inline_scripts = re.findall(r"<script>.*?</script>", index)
+        # for i in range(len(inline_scripts)):
+        #     script = re.findall(r">(.*)<", inline_scripts[i])
+        #     digest = sha256(script[0].encode()).digest()
+        #     hash = base64.b64encode(digest).decode()
+        #     print("Working on inline script", i)
+        #     script_with_integrity = inline_scripts[i].replace("<script>", f'<script integrity="sha256-{hash}">')
+        #     index = index.replace(inline_scripts[i], script_with_integrity)
+        #     print("Added integrity to inline script", i)
+
         print("All work is done, overwriting file")
         file.seek(0)
         file.write(index)
