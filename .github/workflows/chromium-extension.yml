@@ -64,7 +64,9 @@ jobs:
           name: static-export
       - name: Test
         shell: bash
-        run: ls -la
+        run: |
+          python --version
+          python3 --version
       - name: Move and sanitize static export
         shell: bash
         run: |
