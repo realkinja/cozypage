@@ -50,6 +50,7 @@ jobs:
         with:
           name: static-export
           path: |
+            scripts/satisfy-csp.py
             out/*
             manifest.json
 
@@ -61,6 +62,9 @@ jobs:
         uses: actions/download-artifact@v5
         with:
           name: static-export
+      - name: Test
+        shell: bash
+        run: ls -la
       - name: Move and sanitize static export
         shell: bash
         run: |
