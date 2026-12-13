@@ -44,6 +44,8 @@ if len(argv) > 1:
             index = index.replace(inline_scripts[i], script_with_integrity)
             print("Added integrity to inline script", i)
         print("All work is done, overwriting file")
+        file.seek(0)
         file.write(index)
+        file.truncate()
 else:
     print(help_text)
