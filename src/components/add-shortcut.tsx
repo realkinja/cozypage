@@ -1,5 +1,7 @@
 import styles from "./css/add-shortcut.module.css";
 import {
+  checkQueryType,
+  QueryType,
   saveShortcutsToStorage,
   Shortcut,
   shortcutFromForm,
@@ -27,11 +29,20 @@ function AddShortcut({
   shortcuts: Shortcut[];
   setShortcuts: Dispatch<SetStateAction<Shortcut[]>>;
 }) {
+  const [isValid, setIsValid] = useState(false);
   const [open, setOpen] = useState(false);
-  const newId =
-    shortcuts.length > 0 ? shortcuts[shortcuts.length - 1].id + 1 : 1;
+
+  const newId = shortcuts.length > 0 ? shortcuts[shortcuts.length - 1].id + 1 : 1;
+
+  const validateURL = (e) => {
+    if (e.target.value.length > "https://".length) {
+      setIsValid(checkQueryType(e.target.value) == QueryType.URL);
+    }
+  };
+
   const handleSaveShortcut = (e) => {
     e.preventDefault();
+
     const shortcut = shortcutFromForm(e.target);
 
     setOpen(false);
@@ -70,12 +81,13 @@ function AddShortcut({
               <Input
                 name="url"
                 id="url"
+                onChange={validateURL}
                 placeholder="i.e. https://youtube.com"
               />
             </div>
           </div>
           <DialogFooter>
-            <Button type="submit">Save</Button>
+            <Button type="submit" disabled={!isValid}>Save</Button>
             <DialogClose asChild>
               <Button variant="secondary">Close</Button>
             </DialogClose>

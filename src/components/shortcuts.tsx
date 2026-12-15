@@ -2,7 +2,9 @@
 import Button from "./button";
 import styles from "./css/shortcuts.module.css";
 import {
+  checkQueryType,
   getShortcutsFromStorage,
+  QueryType,
   saveShortcutsToStorage,
   Shortcut,
   shortcutFromForm,
@@ -52,6 +54,7 @@ export default function Shortcuts() {
   });
   const [isOpenAlert, setIsOpenAlert] = useState(false);
   const [isOpenDialog, setIsOpenDialog] = useState(false);
+  const [isValid, setIsValid] = useState(true);
 
   useEffect(() => {
     if (!(localStorage.getItem("shortcuts") === null)) {
@@ -65,6 +68,12 @@ export default function Shortcuts() {
 
     setShortcuts(shortcutsFiltered);
     saveShortcutsToStorage(shortcutsFiltered);
+  };
+
+  const validateURL = (e) => {
+    if (e.target.value.length > "https://".length) {
+      setIsValid(checkQueryType(e.target.value) == QueryType.URL);
+    }
   };
 
   const handleEditShortcut = (e: any, shortcut: Shortcut) => {
@@ -186,6 +195,7 @@ export default function Shortcuts() {
                     <Input
                       name="url"
                       id="editUrl"
+                      onChange={validateURL}
                       defaultValue={selectedShortcut.url}
                       required
                       placeholder="i.e. https://youtube.com"
@@ -193,7 +203,7 @@ export default function Shortcuts() {
                   </div>
                 </div>
                 <DialogFooter>
-                  <Button type="submit">Save</Button>
+                  <Button type="submit" disabled={!isValid}>Save</Button>
                   <DialogClose asChild>
                     <Button variant="secondary">Cancel</Button>
                   </DialogClose>

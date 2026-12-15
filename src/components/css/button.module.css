@@ -21,6 +21,11 @@
         width: 1rem;
         height: 1rem;
     }
+
+    &:disabled {
+        opacity: 50%;
+        cursor: not-allowed;
+    }
 }
 
 .default {
