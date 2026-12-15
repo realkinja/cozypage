@@ -1,5 +1,5 @@
 import { Head, Html, Main, NextScript } from "next/document";
-import author from "./fonts";
+import author from "@/lib/fonts";
 
 export default function Document() {
   return (
