@@ -2,6 +2,7 @@ import "./global.css";
 import { AppProps } from "next/app";
 import Punishment from "@/components/punishment";
 import localFont from "next/font/local";
+import Head from "next/head";
 
 const author = localFont({
   variable: "--font-author",
@@ -37,12 +38,17 @@ const author = localFont({
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
+    <>
+    <Head>
+      <title>Cozypage – the coziest startpage</title>
+    </Head>
     <main className={author.className}>
       <noscript>
         <Punishment />
       </noscript>
 
       <Component {...pageProps} />
-    </main>
+      </main>
+    </>
   );
 }
