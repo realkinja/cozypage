@@ -16,6 +16,16 @@
             backdrop-filter: blur(var(--blur));
         }
     }
+
+    &::-webkit-scrollbar {
+        height: 4px;
+        background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: var(--radius);
+        background-color: var(--background);
+    }
 }
 
 .link {
