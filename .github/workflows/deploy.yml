@@ -31,7 +31,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup PNPM
-        uses: pnpm/setup@v1
+        uses: pnpm/setup@v3
         with:
           version: 11
           runtime: node@24
