@@ -46,6 +46,7 @@ function AddShortcut({
     const shortcut = shortcutFromForm(e.target);
 
     setOpen(false);
+    setIsValid(false);
     setShortcuts([...shortcuts, shortcut]);
     saveShortcutsToStorage([...shortcuts, shortcut]);
   };

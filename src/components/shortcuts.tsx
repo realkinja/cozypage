@@ -87,6 +87,7 @@ export default function Shortcuts() {
       }
     });
 
+    setIsValid(false);
     setShortcuts(shortcutsUpdated);
     saveShortcutsToStorage(shortcutsUpdated);
   };
@@ -115,6 +116,7 @@ export default function Shortcuts() {
               <ContextMenuItem
                 onSelect={(e) => {
                   setSelectedShortcut(shortcut);
+                  setIsValid(true);
                   setIsOpenDialog(true);
                 }}
               >
